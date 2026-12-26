@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Andrii Petrenko, softvérový vývojár a IT konzultant</title>
+<meta name="description" content="Andrii Petrenko, Bratislava. Vývoj a údržba softvéru, automatizácia, výkon, IT bezpečnosť a konzultácie.">
+<meta name="theme-color" content="#dfe8df">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%230f3a2c'/%3E%3Cpath d='M3.4 12.5 6.9 3.5h2.2l3.5 9h-2.2l-.7-2H6.3l-.7 2zM6.9 8.8h2.2L8 5.7z' fill='%23dfe8df'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:"Sofia Sans";font-weight:1 1000;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/@fontsource-variable/sofia-sans@6.0.0/files/sofia-sans-latin-ext-wght-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+1E00-1E9F}
+@font-face{font-family:"Sofia Sans";font-weight:1 1000;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/@fontsource-variable/sofia-sans@6.0.0/files/sofia-sans-latin-wght-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+20AC}
+@font-face{font-family:"Sofia Drum";font-weight:1 1000;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/@fontsource-variable/sofia-sans-extra-condensed@6.0.0/files/sofia-sans-extra-condensed-latin-ext-wght-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+1E00-1E9F}
+@font-face{font-family:"Sofia Drum";font-weight:1 1000;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/@fontsource-variable/sofia-sans-extra-condensed@6.0.0/files/sofia-sans-extra-condensed-latin-wght-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+20AC}
+:root{--pale:#dfe8df;--felt:#0f3a2c;--deep:#0a2a20;--brass:#d8a740}
+*{box-sizing:border-box;margin:0}
+body{font:400 1.1875rem/1.55 "Sofia Sans",system-ui,sans-serif;background:var(--pale);color:var(--deep)}
+a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:.07em}
+:focus-visible{outline:3px solid var(--brass);outline-offset:4px}
+.wrap{width:min(1280px,100% - 3.5rem);margin-inline:auto}
+button{font:700 1.05rem/1 "Sofia Sans",system-ui,sans-serif;border:0;border-radius:6px;min-height:46px;padding:.8rem 1.2rem;cursor:pointer;color:var(--pale);background:var(--felt)}
+button:hover{background:#1b5542}
+.card{padding-block:clamp(1.5rem,4vw,3.25rem) clamp(2.2rem,4vw,3.25rem)}
+.head{display:flex;justify-content:space-between;align-items:flex-start;gap:1.5rem}
+h1{font-size:clamp(2.7rem,7.4vw,6rem);font-weight:800;letter-spacing:-.05em;line-height:.92;margin-left:-.03em}
+.role{font-size:clamp(1.2rem,1.9vw,1.55rem);font-weight:700;letter-spacing:-.02em;line-height:1.3;margin-top:clamp(.8rem,1.4vw,1.2rem)}
+.under{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:2rem clamp(2rem,7vw,7rem);align-items:end;border-top:3px solid var(--felt);padding-top:1.4rem;margin-top:clamp(1.6rem,3vw,2.5rem)}
+.lead{font-size:clamp(1.2rem,1.6vw,1.4rem);line-height:1.4;max-width:34em;text-wrap:pretty}
+.mail{font-weight:800;letter-spacing:-.025em;font-size:clamp(1.45rem,2.4vw,2rem);line-height:1.3}
+h2{font-size:clamp(2rem,4.4vw,3.6rem);font-weight:800;letter-spacing:-.04em;line-height:1.02;text-wrap:balance}
+h3{font-size:1.45rem;font-weight:700;letter-spacing:-.02em;line-height:1.2;margin-bottom:.45rem}
+.services{background:var(--felt);color:#eef2ea;padding-block:clamp(4rem,9vw,7.5rem)}
+.services p{color:#c6d8cb;max-width:36em}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2.6rem clamp(2rem,7vw,7rem);margin-top:clamp(2.2rem,5vw,4rem)}
+.how{padding-block:clamp(4rem,9vw,7.5rem)}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2rem clamp(1.5rem,4vw,4rem);margin-top:clamp(1.8rem,4vw,3rem)}
+.toy{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,470px);gap:1.6rem clamp(2rem,7vw,7rem);align-items:center;border-top:1px solid #a8bcad;padding-block:clamp(2.5rem,5vw,4rem)}
+.toy h2{font-size:1.45rem;letter-spacing:-.02em;margin-bottom:.45rem}
+.toy p{max-width:32em}.toy button{margin-top:1.1rem}
+#drums{position:relative;height:234px;overflow:hidden}
+#drums canvas{position:absolute;inset:0;display:block;touch-action:pan-y!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.end{background:var(--deep);color:#b4c8ba;padding-block:1.9rem;font-size:1rem}
+.end .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:.8rem 3rem}
+.end a{color:#eef2ea;font-weight:700;font-size:1.1875rem}
+.end p{max-width:44em}
+@media(max-width:760px){.wrap{width:calc(100% - 2.2rem)}.under,.grid,.three,.toy{grid-template-columns:1fr}h1{font-size:14vw}.nodrum .toy{display:none}}
+.nodrum .toy{display:none}
+</style>
+</head>
+<body>
+<header class="wrap card">
+  <div class="head"><div><h1>Andrii Petrenko</h1><p class="role"><span data-t="role">Softvérový vývojár a IT konzultant</span>, <span data-t="city">Bratislava</span></p></div><button id="lang" lang="en">English</button></div>
+  <div class="under"><p class="lead" data-t="lead">Pomáham firmám vyvíjať softvér, zrýchľovať ho a chrániť. Od prvého návrhu až po údržbu po spustení.</p><p><a class="mail" href="mailto:hello@petrenko.sk">hello@petrenko.sk</a></p></div>
+</header>
+<main>
+<section class="services"><div class="wrap">
+  <h2 data-t="s">S čím vám pomôžem</h2>
+  <div class="grid">
+    <div><h3 data-t="s0">Vývoj a údržba softvéru</h3><p data-t="d0">Webové aplikácie aj interné nástroje. Nájdem príčinu chyby, opravím ju a doplním funkcie, ktoré používatelia naozaj potrebujú.</p></div>
+    <div><h3 data-t="s1">Automatizácia</h3><p data-t="d1">Skripty a nástroje na testovanie, spracovanie dát a kontrolu projektov, aby ľudia nemuseli robiť to isté dookola.</p></div>
+    <div><h3 data-t="s2">Výkon</h3><p data-t="d2">Rýchlejšie načítanie, menšia spotreba pamäte v prehliadači a plynulý chod aj na bežnom telefóne.</p></div>
+    <div><h3 data-t="s3">IT bezpečnosť</h3><p data-t="d3">Posúdenie rizík, testovanie zraniteľností, plán reakcie na incidenty a odporúčania, čo opraviť ako prvé.</p></div>
+    <div><h3 data-t="s4">Architektúra a konzultácie</h3><p data-t="d4">Analýza a návrh riešení, prepojenie systémov, výber infraštruktúry a plánovanie projektu.</p></div>
+    <div><h3 data-t="s5">Kontrola kvality</h3><p data-t="d5">Revízia kódu, spoločné pravidlá vývoja a automatické kontroly ešte pred vydaním.</p></div>
+  </div>
+</div></section>
+<section class="how wrap">
+  <h2 data-t="h">Ako spolupracujeme</h2>
+  <div class="three">
+    <div><h3 data-t="h0">Pracujete priamo so mnou</h3><p data-t="p0">Kto s vami hovorí o zadaní, ten ho aj spraví.</p></div>
+    <div><h3 data-t="h1">Platíte za odpracované hodiny</h3><p data-t="p1">Faktúra príde raz mesačne aj s opisom práce.</p></div>
+    <div><h3 data-t="h2">Zmluva po slovensky a anglicky</h3><p data-t="p2">Vaše informácie zostanú dôverné.</p></div>
+  </div>
+</section>
+<section class="toy wrap">
+  <div><h2 data-t="t">A niečo na hranie</h2><p data-t="tp">Potiahnite valec alebo ním zatočte ťuknutím. Môžete si poskladať aj vlastnú vetu.</p><button id="go" data-t="go">Zamiešať</button><p class="sr" id="line" aria-live="polite"></p></div>
+  <div id="drums" aria-hidden="true"></div>
+</section>
+</main>
+<footer class="end"><div class="wrap">
+  <a href="mailto:hello@petrenko.sk">hello@petrenko.sk</a>
+  <p>Andrii Petrenko, Košická 18006/52A, 821 08 Bratislava. IČO: 56919310. <span data-t="id">Živnostenský register OÚ Bratislava, č. 110-353693.</span></p>
+</div></footer>
+<script>
+const EN={"role": "Software developer and IT consultant", "city": "Bratislava", "lead": "I help companies build software, speed it up and protect it, from the first design to maintenance after launch.", "s": "What I can help with", "h": "How we work together", "t": "And something to play with", "tp": "Drag a drum, or tap to turn it. You can put together a sentence of your own.", "go": "Shuffle", "id": "Trade Register, District Office Bratislava, no. 110-353693.", "s0": "Software development and maintenance", "d0": "Web applications and internal tools. I find the cause of a fault, fix it, and add the features people actually need.", "s1": "Automation", "d1": "Scripts and tools for testing, data processing and project checks, so people don’t have to repeat the same work.", "s2": "Performance", "d2": "Faster loading, lower memory use in the browser, and smooth running on an ordinary phone.", "s3": "IT security", "d3": "Risk assessment, vulnerability testing, incident response plans, and advice on what to fix first.", "s4": "Architecture and consulting", "d4": "Solution analysis and design, system integration, infrastructure choices and project planning.", "s5": "Quality assurance", "d5": "Code review, shared development standards, and automated checks before release.", "h0": "You work with me directly", "p0": "The person who discusses the job with you is the one who does it.", "h1": "You pay for hours worked", "p1": "One invoice a month, with a description of the work.", "h2": "Contracts in Slovak and English", "p2": "Your information stays confidential."};
+// Drum phrases: six per language, one word group per drum
+const TOY={
+  sk:[["Vyvíjam","webové aplikácie","ktoré sú rýchle"],["Opravujem","starší softvér","bez paniky"],["Hľadám","slabé miesta","skôr než iní"],["Prepájam","staré systémy","s novými"],["Automatizujem","testovanie","aj nudnú prácu"],["Plánujem","IT projekty","krok za krokom"]],
+  en:[["I build","web apps","that load fast"],["I fix","old software","without panic"],["I find","weak spots","early"],["I connect","old systems","with new ones"],["I automate","testing","and dull work"],["I plan","IT projects","step by step"]]
+};
+const nodes=[...document.querySelectorAll('[data-t]')],SK={};nodes.forEach(n=>SK[n.dataset.t]=n.textContent);
+const langBtn=document.getElementById('lang');let lang='sk',relayout=null;
+function setLang(l){lang=l;document.documentElement.lang=l;const d=l==='sk'?SK:EN;nodes.forEach(n=>n.textContent=d[n.dataset.t]);
+  langBtn.textContent=l==='sk'?'English':'Slovensky';langBtn.lang=l==='sk'?'en':'sk';
+  document.title='Andrii Petrenko, '+(l==='sk'?'softvérový vývojár a IT konzultant':'software developer and IT consultant');
+  try{localStorage.setItem('lang',l)}catch{}relayout?.()}
+let saved;try{saved=localStorage.getItem('lang')}catch{}
+setLang(saved||(/^(sk|cs)/.test(navigator.language)?'sk':'en'));
+langBtn.onclick=()=>setLang(lang==='sk'?'en':'sk');
+async function toy(){
+  const host=document.getElementById('drums'),go=document.getElementById('go'),line=document.getElementById('line');
+  const still=matchMedia('(prefers-reduced-motion:reduce)').matches,N=6,STEP=Math.PI*2/N,mod=(a,n)=>((a%n)+n)%n;
+  try{await document.fonts.load('800 100px "Sofia Drum"','Ačťž')}catch{}
+  const app=new PIXI.Application(),dpr=Math.min(devicePixelRatio||1,2);
+  await app.init({resizeTo:host,backgroundAlpha:0,antialias:true,preference:'webgl',resolution:dpr,autoDensity:true});
+  host.append(app.canvas);
+  const root=new PIXI.Container();app.stage.addChild(root);
+  const drums=[0,1,2].map(i=>({i,pos:0,v:0,tw:null}));let spinning=false,lever=null,trash=[],hasLever=false;
+  const wake=()=>app.ticker.start();
+  function tex(w,h,paint){const c=document.createElement('canvas');c.width=Math.max(1,Math.round(w));c.height=Math.max(1,Math.round(h));paint(c.getContext('2d'),c.width,c.height);const t=PIXI.Texture.from(c,true);trash.push(t);return t}
+  const SEG=64;
+  function layout(){
+    root.removeChildren().forEach(c=>c.destroy({children:true}));trash.forEach(t=>t.destroy(true));trash=[];
+    const W=app.screen.width,H=app.screen.height;
+    const LINES=TOY[lang],face='"Sofia Drum"',gap=5,w=hasLever?W-150:W,h=(H-gap*2)/3,R=h/1.44,row=R*STEP,amax=Math.asin(h/2/R),k=Math.min(dpr,4000/(row*N),4000/w);
+    // One type size for all three drums, set by the widest phrase
+    const m=document.createElement('canvas').getContext('2d');m.font='800 100px '+face;
+    const widest=Math.max(...LINES.flat().map(s=>m.measureText(s).width)),pad=20,fs=Math.min(row*.93,(w-pad*2)/widest*100);
+    const shade=tex(4,h*k,(g,cw,ch)=>{
+      const a=g.createLinearGradient(0,0,0,ch);for(let j=0;j<=24;j++){const y=j/24*2-1,c=Math.sqrt(1-(y*h/2/R)**2);a.addColorStop(j/24,`rgba(7,33,24,${Math.min(.9,Math.pow(1-c,1.15)*2.6).toFixed(3)})`)}
+      g.fillStyle=a;g.fillRect(0,0,cw,ch);
+      const b=g.createLinearGradient(0,0,0,ch);b.addColorStop(.2,'rgba(255,255,255,0)');b.addColorStop(.36,'rgba(255,255,255,.1)');b.addColorStop(.52,'rgba(255,255,255,0)');g.fillStyle=b;g.fillRect(0,0,cw,ch)});
+    drums.forEach((d,i)=>{
+      const strip=smear=>tex(w*k,row*N*k,(g,cw,ch)=>{
+        g.fillStyle='#f1eee2';g.fillRect(0,0,cw,ch);g.font=`800 ${fs*k}px ${face}`;if('letterSpacing'in g)g.letterSpacing=0+'px';g.textBaseline='alphabetic';
+        const r=ch/N,cap=fs*k*.7;
+        g.fillStyle='rgba(10,42,32,.13)';if(!smear)for(let j=0;j<N;j++)g.fillRect(0,j*r-k*.75,cw,k*1.5);
+        g.fillStyle='#0a2a20';const n=smear?26:0,span=r*.75;g.globalAlpha=smear?1.5/(n+1):1;
+        for(let j=-1;j<=N;j++)for(let q=0;q<=n;q++)g.fillText(LINES[mod(j,N)][i],pad*k,(j+.5)*r+cap/2+(n?(q/n-.5)*span:0));
+      });
+      const P=new Float32Array((SEG+1)*4),U=new Float32Array((SEG+1)*4),I=new Uint32Array(SEG*6);d.a=new Float32Array(SEG+1);
+      for(let s=0;s<=SEG;s++){const y=(s/SEG*2-1)*h/2;d.a[s]=Math.asin(y/R)/STEP;P.set([0,y+h/2,w,y+h/2],s*4);U.set([0,0,1,0],s*4);if(s<SEG){const v=s*2;I.set([v,v+1,v+2,v+1,v+3,v+2],s*6)}}
+      const mk=t=>{t.source.style.addressModeV='repeat';t.source.style.update&&t.source.style.update();return new PIXI.Mesh({geometry:new PIXI.MeshGeometry({positions:P.slice(),uvs:U.slice(),indices:I.slice()}),texture:t})};
+      const c=new PIXI.Container();c.y=i*(h+gap);d.sharp=mk(strip(false));d.soft=mk(strip(true));
+      const s=new PIXI.Sprite(shade);s.width=w;s.height=h;
+      const mask=new PIXI.Graphics().roundRect(0,0,w,h,5).fill(0xffffff);
+      c.addChild(d.sharp,d.soft,s,mask);c.mask=mask;root.addChild(c);
+      // Brass pointer marks the line you read
+      const t=Math.max(7,h*.05);root.addChild(new PIXI.Graphics().poly([0,c.y+h/2-t,t*1.25,c.y+h/2,0,c.y+h/2+t]).fill(0xd8a740));
+      d.box={y:c.y,h,w};d.row=row;
+      c.eventMode='static';c.cursor='grab';c.hitArea=new PIXI.Rectangle(0,0,w,h);
+      c.on('pointerdown',e=>grab(e,d));
+    });
+    if(hasLever){
+      const L={x:W-62,cy:H*.62,len:H*.5,a:lever?lever.a:0,held:false};lever=L;
+      const plate=new PIXI.Graphics().roundRect(L.x-30,H*.5-H*.17+H*.12,60,H*.34,8).fill(0x0a2a20).roundRect(L.x-7,H*.5-H*.12+H*.12,14,H*.24,7).fill(0x051a13);
+      L.arm=new PIXI.Graphics();
+      const ballT=tex(116,116,(g,s)=>{const r=s/2-2,q=g.createRadialGradient(s*.37,s*.32,2,s/2,s/2,r);q.addColorStop(0,'#f28a78');q.addColorStop(.3,'#d8453a');q.addColorStop(1,'#8e1c18');g.fillStyle=q;g.beginPath();g.arc(s/2,s/2,r,0,7);g.fill()});
+      L.ball=new PIXI.Sprite(ballT);L.ball.anchor.set(.5);L.ball.eventMode='static';L.ball.cursor='grab';
+      L.ball.on('pointerdown',e=>{if(spinning)return;L.held=true;L.moved=false;L.y0=e.global.y;app.canvas.setPointerCapture?.(e.pointerId)});
+      root.addChild(plate,L.arm,L.ball);
+    }else lever=null;
+    draw();
+  }
+  function draw(){
+    for(const d of drums){
+      for(const mesh of[d.sharp,d.soft]){const b=mesh.geometry.getBuffer('aUV'),u=b.data;for(let s=0;s<=SEG;s++)u[s*4+1]=u[s*4+3]=(d.pos+.5+d.a[s])/N;b.update()}
+      const q=Math.max(0,Math.min(1,(d.v-.05)/.16));d.soft.alpha=q;d.soft.visible=q>0;
+    }
+    if(lever){const L=lever,y=L.cy-Math.cos(L.a)*L.len,s=1+Math.sin(L.a)*.16;L.ball.position.set(L.x,y);L.ball.width=L.ball.height=54*s;
+      L.arm.clear().poly([L.x-7,L.cy,L.x+7,L.cy,L.x+5*s,y,L.x-5*s,y]).fill(0xb9c4bd).poly([L.x-7,L.cy,L.x-3,L.cy,L.x-2*s,y,L.x-5*s,y]).fill(0xeef2ee).circle(L.x,L.cy,11).fill(0xd8a740)}
+  }
+  const say=()=>{const LINES=TOY[lang];line.textContent=drums.map(d=>LINES[mod(Math.round(d.pos),N)][d.i]).join(' ')+'.'};
+  function turn(d,to,dur){d.tw={from:d.pos,to,t:0,dur:still?.01:dur}}
+  let last=0,pull=0;
+  function spin(){
+    if(spinning)return;spinning=true;go.setAttribute('aria-disabled','true');
+    let n;do n=Math.random()*N|0;while(n===last);last=n;
+    drums.forEach((d,i)=>{const base=Math.ceil(d.pos/N)*N;turn(d,base+n+(still?0:N*(3+i)),1.5+i*.5)});wake();
+  }
+  // Dragging works with a mouse; a tap turns one drum and leaves touch scrolling alone
+  let hold=null;
+  function grab(e,d){if(spinning)return;hold={d,y:e.global.y,p:d.pos,mouse:e.pointerType==='mouse',moved:false,vy:0,ly:e.global.y};d.tw=null;if(hold.mouse){app.canvas.setPointerCapture?.(e.pointerId);app.canvas.style.cursor='grabbing'}}
+  app.canvas.addEventListener('pointermove',e=>{
+    const y=e.clientY-app.canvas.getBoundingClientRect().top;
+    if(hold){if(Math.abs(y-hold.y)>5)hold.moved=true;if(hold.mouse&&hold.moved){hold.d.pos=hold.p-(y-hold.y)/hold.d.row;hold.vy=y-hold.ly;hold.ly=y;wake()}}
+    if(lever?.held){lever.moved=lever.moved||Math.abs(y-lever.y0)>5;lever.a=Math.acos(Math.max(-.72,Math.min(1,(lever.cy-y)/lever.len)));wake()}
+  });
+  const drop=e=>{
+    if(hold){const h=hold,d=h.d;hold=null;app.canvas.style.cursor='';const tap=!h.moved&&e.type==='pointerup';
+      if(tap)turn(d,Math.round(d.pos)+1,.45);else if(h.mouse)turn(d,Math.round(d.pos-h.vy*7/d.row),.5);else if(!h.moved)turn(d,Math.round(d.pos),.2);d.say=true;wake()}
+    if(lever?.held){lever.held=false;if(!lever.moved)pull=1;else if(lever.a>1.25)spin();wake()}
+  };
+  app.canvas.addEventListener('pointerup',drop);app.canvas.addEventListener('pointercancel',drop);
+  app.ticker.add(t=>{
+    const s=Math.min(t.deltaMS,50)/1000;let busy=!!hold||!!lever?.held;
+    for(const d of drums){const p=d.pos;
+      if(d.tw){busy=true;const w=d.tw;w.t=Math.min(1,w.t+s/w.dur);const o=1-Math.pow(1-w.t,3.2),over=Math.sin(w.t*Math.PI)*Math.pow(w.t,9)*.55*Math.min(1,Math.abs(w.to-w.from)/6);d.pos=w.from+(w.to-w.from)*o+over;
+        if(w.t===1){d.pos=mod(w.to,N);d.tw=null;d.v=0;if(d.say){d.say=false;say()}}else d.v=Math.abs(d.pos-p)/(s*60)}
+      else d.v=hold?.d===d?0:0}
+    if(lever&&!lever.held){
+      if(pull){lever.a+=s*8.5;busy=true;if(lever.a>=2){pull=0;spin()}}
+      else if(lever.a>.002){lever.a*=Math.pow(.0009,s);busy=true}else lever.a=0}
+    draw();
+    if(spinning&&drums.every(d=>!d.tw)){spinning=false;go.removeAttribute('aria-disabled');say()}
+    if(!busy)app.ticker.stop();
+  });
+  layout();relayout=()=>{layout();say();wake()};
+  go.onclick=()=>{if(spinning)return;if(lever&&!still){pull=1;wake()}else spin()};
+  let tm;new ResizeObserver(()=>{clearTimeout(tm);tm=setTimeout(()=>{if(Math.abs(host.clientWidth-app.screen.width)<1&&Math.abs(host.clientHeight-app.screen.height)<1)return;app.resize();layout();wake()},120)}).observe(host);
+}
+
+// PixiJS is only downloaded when the visitor scrolls near the drums
+const off=e=>{console.warn(e);document.body.classList.add('nodrum')};
+new IntersectionObserver((es,ob)=>{if(!es.some(x=>x.isIntersecting))return;ob.disconnect();
+  const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/pixi.js@8.24.0/dist/pixi.min.js';s.integrity='sha384-kYreIZs6gbvTBTCGkBqFQ/wfnSTTqjVI0Cl7zPXtPgrCSl4fSoNpmbymqkkZGfuH';s.crossOrigin='anonymous';
+  s.onload=()=>toy().catch(off);s.onerror=off;document.head.append(s)},{rootMargin:'500px'}).observe(document.getElementById('drums'));
+</script>
+</body>
+</html>
